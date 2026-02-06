@@ -44,9 +44,20 @@ int main(void){
     }
     printf("\033[0;32m[!] Model validation complete.\033[0m\n");
     printf("\tAge\tReal Pension\tPredicted Pension\n");
-    for ( int index = 0 ; index < size ; index++){
+    for ( int index = 0 ; index < 5 ; index++){
        printf("\t%i\t%i\t\t%f\n",AGES[index],PENSION[index],testing[index]);
     }
 
+    printf("\n[!] Checking R-squared score..\n");
+    double R2_n,R2_d;
+
+    for(int index = 0 ; index < size ; index++){
+        R2_n+=((testing[index]-PENSION[index])*(testing[index]-PENSION[index]));
+        R2_d+=((PensionDash-PENSION[index])*(PensionDash-PENSION[index]));
+    }
+    
+    double R2 = ( 1 - (R2_n/R2_d));
+
+    printf("\n[!] R-Squared:\t%f\n",R2);
     r0;
 }
